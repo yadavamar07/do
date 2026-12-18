@@ -1,11 +1,11 @@
- ASS6: Docker
+ ASS6: Docker-apache
 1.install and run docker
 2.verify in cmd:
 docker --version
 docker run hello-world
 3.create folder in cmd:
-mkdir C:\DockerAssignment6
-cd C:\DockerAssignment6
+mkdir C:\Docker
+cd C:\Docker
 4.create html file in cmd:
 notepad index.html
 5. in html file:
