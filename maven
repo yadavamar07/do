@@ -1,0 +1,117 @@
+MAVEN JAVA PROJECT
+
+STEP 1: CHECK JAVA AND MAVEN
+Run these commands one by one:
+java -version
+javac -version
+mvn -version
+If any command is not recognised, install/configure the required JDK or Maven
+and reopen CMD.
+
+STEP 2: CREATE THE PROJECT FOLDER
+mkdir MavenSimpleProject
+cd MavenSimpleProject
+mkdir src
+mkdir src\main
+mkdir src\main\java
+mkdir src\main\java\com
+mkdir src\main\java\com\example
+
+
+STEP 3: CREATE THE POM FILE
+Run:
+notepad pom.xml
+If Notepad asks to create the file, choose Yes.
+Paste the following complete XML into pom.xml and save it:
+--------------------------------------------------
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>MavenSimpleProject</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.17.0</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>com.example.App</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
+--------------------------------------------------
+STEP 4: CREATE THE JAVA FILE
+Run:
+notepad src\main\java\com\example\App.java
+Paste this code and save:
+--------------------------------------------------
+package com.example;
+import org.apache.commons.lang3.StringUtils;
+public class App {
+    public static void main(String[] args) {
+        String name = "maven project";
+        System.out.println("Original: " + name);
+        System.out.println("Capitalized: " + StringUtils.capitalize(name));
+    }
+}
+--------------------------------------------------
+STEP 5: COMPILE THE PROJECT USING MAVEN
+Make sure CMD is still inside the MavenSimpleProject folder.
+Run:
+mvn clean compile
+
+SUCCESS MESSAGE:
+BUILD SUCCESS
+
+STEP 6: RUN THE JAVA PROGRAM
+Run:
+mvn exec:java
+
+EXPECTED OUTPUT:
+Original: maven project
+Capitalized: Maven project
+
+STEP 7: CHECK THE PROJECT STRUCTURE
+Your project should look like this:
+MavenSimpleProject
+|
+|-- pom.xml
+|
+|-- src
+|   |-- main
+|       |-- java
+|           |-- com
+|               |-- example
+|                   |-- App.java
+|
+|-- target
+    |-- classes
+        |-- com
+            |-- example
+                |-- App.class
+
+
