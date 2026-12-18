@@ -1,0 +1,39 @@
+ASS6: Docker-nginx
+1.install and run docker
+2.verify in cmd:
+docker --version
+docker run hello-world
+3.create folder in cmd:
+mkdir C:\Docker
+cd C:\Docker
+4.create html file in cmd:
+notepad index.html
+5. in html file:
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker question</title>
+</head>
+<body>
+    <h1>Hello </h1>
+</body>
+</html>
+6.create Dockerfile in cmd:
+notepad Dockerfile
+7.in Dockerfile:
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/
+8.build docker image in cmd:
+docker build -t nginx .
+9. verify in cmd:
+docker images
+10.run docker container in cmd:
+docker run -d -p 8080:80 --name apache-container my-apache-server
+11.in browser url:
+http://localhost:8080
+12.stop container in cmd:
+docker rm apache-container
+13.remove container in cmd:
+docker rm apache-container
+14.remove image in cmd:
+docker rmi my-apache-server
