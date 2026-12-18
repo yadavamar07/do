@@ -1,0 +1,43 @@
+GIT PRACTICAL
+
+1. Create a project folder
+mkdir GitProject
+
+2. Open the project folder
+cd GitProject
+
+3. Initialize Git repository
+git init
+
+4. Create a file
+echo Hello Git > example.txt
+
+5. Check repository status
+git status
+
+6. Add file to staging area
+git add example.txt
+
+7. Commit changes with a descriptive message
+git commit -m "Initial commit"
+
+8. Modify the existing file
+echo Learning Git Commands >> example.txt
+
+9. Check repository status again
+git status
+
+10. Display differences between working directory and last commit
+git diff
+
+11. Add modified file to staging area
+git add example.txt
+
+12. Commit modified changes
+git commit -m "Updated example file"
+
+13. Display commit history
+git log
+
+14. Display short commit history
+git log --oneline
