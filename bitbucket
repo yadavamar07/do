@@ -1,0 +1,101 @@
+BITBUCKET
+
+PART 1 — CREATE REPOSITORY
+1. Open https://bitbucket.org and sign in.
+2. Click Create > Repository.
+3. Enter:
+   Project name: DevOps
+   Repository name: bitbucket
+   Access level: Private
+   Include a README?: No
+   Default branch name: main
+   Include .gitignore?: No
+4. Click Create repository.
+5. Click Clone and copy the HTTPS clone URL.
+
+PART 2 — INSTALL AND CONFIGURE GIT (NEW SYSTEM)
+6. Install Git for Windows from https://git-scm.com/downloads if needed.
+7. Open Git Bash and run:
+   git --version
+   git config --global user.name "name"
+   git config --global user.email "YOUR_EMAIL"
+   git config --global --list
+   Replace YOUR_EMAIL with the email associated with your Bitbucket account.
+   Configure this only once on this computer.
+
+PART 3 — CLONE REPOSITORY
+8. In Git Bash, run (replace URL with the HTTPS URL copied from Bitbucket):
+   cd ~/Desktop
+   git clone YOUR_BITBUCKET_HTTPS_URL
+   cd bitbucket
+
+PART 4 — CREATE MAIN BRANCH FIRST
+9. Create and switch to main:
+   git switch -c main
+10. Create a file:
+   echo Hello Bitbucket > example.txt
+11. Stage and commit the file:
+   git add .
+   git commit -m "Initial commit"
+12. Push main to Bitbucket:
+   git push -u origin main
+
+PART 5 — CREATE DEVELOPMENT BRANCH
+13. Create and switch to development:
+   git checkout -b development
+14. Add a change to the file:
+   echo Learning Bitbucket Branching >> example.txt
+15. Stage and commit:
+   git add .
+   git commit -m "Added development changes"
+16. Push development:
+   git push -u origin development
+
+PART 6 — CREATE PULL REQUEST ON BITBUCKET WEBSITE
+17. Open the repository in Bitbucket.
+18. Click Pull requests > Create pull request.
+19. Select:
+    Source branch: development
+    Destination branch: main
+    Title: Merge development into main
+    Description: Merging development changes into main.
+20. Leave Delete branch unchecked.
+21. Click Create pull request.
+
+PART 7 — CODE REVIEW AND MERGE
+22. Open the Pull Request.
+23. Open the Diff tab and review the changes in example.txt.
+24. Add a review comment, for example: "Changes look good."
+25. Assign a reviewer if another account is available. If working alone, leave it blank if Bitbucket permits.
+26. Approve the Pull Request if the approval option is available.
+27. Click Merge and confirm.
+
+PART 8 — PULL CHANGES AND DISPLAY COMMIT HISTORY
+28. Return to Git Bash and run:
+   git checkout main
+   git pull origin main
+   git log --oneline   
+29. To display commits oldest first:
+   git log --oneline --reverse
+
+PART 9 — REPOSITORY ACCESS CONTROL (SEPARATE PRACTICAL)
+30. Open the repository in Bitbucket.
+31. Go to Repository settings > User and group access / Repository permissions.
+32. Click Add users or groups.
+33. Enter the collaborator's Bitbucket username or email.
+34. Select Read permission and click Add/Invite.
+35. After the collaborator is added, find their name in the permissions list.
+36. Change their permission from Read to Write and save/confirm if prompted.
+37. To verify Write access, the collaborator must sign in using their own Bitbucket account and try pushing a change.
+
+PART 10 — DOCUMENT ACCESS CONTROL CHANGES
+38. In Git Bash, make sure you are on main:
+   git checkout main
+   git pull origin main
+39. Create the documentation file and push it:
+   echo "Collaborator initially received Read access." > access-control.txt
+   echo "Collaborator permission was updated to Write." >> access-control.txt
+   git add .
+   git commit -m "Document access control changes"
+   git push origin main
+
