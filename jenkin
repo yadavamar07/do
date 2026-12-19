@@ -33,7 +33,7 @@ git branch -M main
 git remote add origin https://github.com/m0hak12/jenkin.git
 git push -u origin main
 If the local repository already has an origin remote, use this instead:
-git remote set-url origin https://github.com/m0hak12/jenkin.git
+git remote set-url origin https://github.com/username/reponame
 If the GitHub repository already contains a README or other commit, pull it
 before pushing:
 git pull origin main --allow-unrelated-histories
@@ -51,7 +51,7 @@ git pull origin main --allow-unrelated-histories
 1. Open the job's Configure page.
 2. Find Source Code Management and select Git.
 3. Repository URL:
-   https://github.com/m0hak12/jenkin.git
+   https://github.com/username/reponame
 4. Branch Specifier:
    */main
 5. Leave Credentials blank if the repository is public.
@@ -98,7 +98,7 @@ The ngrok URL may change when you restart the tunnel.
 
 9. CONFIGURE THE GITHUB WEBHOOK
 -------------------------------
-1. Open GitHub repository m0hak12/jenkin.
+1. Open GitHub repository username/reponame
 2. Go to Settings > Webhooks.
 3. Click Add webhook.
 4. Payload URL:
