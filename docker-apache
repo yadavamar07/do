@@ -1,4 +1,4 @@
- ASS6: Docker-apache
+ ASS6: Docker-apache.
 1.install and run docker
 2.verify in cmd:
 docker --version
