@@ -1,4 +1,4 @@
-ASS6: Docker-nginx
+ASS6: Docker-nginx.
 1.install and run docker
 2.verify in cmd:
 docker --version
