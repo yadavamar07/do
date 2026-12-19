@@ -30,7 +30,7 @@ git init
 git add .
 git commit -m "Initial commit"
 git branch -M main
-git remote add origin https://github.com/m0hak12/jenkin.git
+git remote add origin https://github.com/username/reponame
 git push -u origin main
 If the local repository already has an origin remote, use this instead:
 git remote set-url origin https://github.com/username/reponame
